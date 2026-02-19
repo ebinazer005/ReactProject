@@ -1,0 +1,204 @@
+M ->mongo DB ------->database 
+E ->EXPRESS ->node js (frame work)
+R ->react ->browesewr side java script library 
+N ->NODE js -> server side run time environment 
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+node.js
+	-node js is run time Environment for java script it help to run the code outside the browser (ex:it run the code "server" or local system);
+	-It wont support a dom because it not run in a browser 
+	-Node.js → Handles data, server logic, files, and database communication behind the scenes.
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+basic node js 
+	-file writing 
+	--------------
+		
+		const fs = require('fs');
+		const userName ='ebinazer';
+		fs.writeFile('username.txt', 'name : '+userName , (err)=>{
+		
+			if(err){
+				console.log(err);
+				return;
+			}
+			
+			console.log('file write successfully');
+		});
+
+	
+	-file Reading
+	-------------
+		const readfile = fs.readFile("username.txt")
+		console.log(readfile);
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+request and response 
+-----------------------
+
+	import http from 'node:http';
+
+	const server = http.createServer((req,res)=>{
+		console.log(req.method,req.url);
+		
+		res.end('success');		
+	})
+
+
+	server.listner(5000);
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+									express
+
+
+-express is a framework that make node js more easier 
+-it contain a lots of library and inbuild methods 
+-it make create a server more easier 
+
+
+create backend with express
+	npm init
+	npm install express --save
+	npm install --save--dev nodemon-----------> this not for coding it help to save server automatically 
+	 
+
+
+
+	code 
+		
+import express from 'express';
+
+
+const app = express();
+app.use(express.json())
+app.use(express.urlencoded ({extended :false}));
+
+app.post('/user',(req , res ,next)=>{
+    res.send("<h1> user: " + req.body.username + "</h1>")
+})
+app.get('/',(req , res ,next)=>{
+    res.send('<form action = "/user" method="POST"><input type="text" name="username"/> <button type="submit">save</button></form>')
+})
+
+app.listen(5001);
+
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+routing in node.js
+---------------------
+
+	place-routing.js ------------->rest api	
+	----------------
+		
+		import Express from "express";
+		
+		
+		const route = Express.Router();
+		
+		route.get('/',(req,res,next)=>{
+		
+			res.json(message:'working successfully');
+
+		})
+		
+		export default route;
+
+	
+	app.js ---------->middleware
+	------
+		import express from 'express'; 
+		import route from 'place-routing.js';
+
+		const app =express(); 
+		
+		app.use(route);
+
+		app.listen(5000);
+
+		 
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
+	
+get the data using routing
+
+
+	place-routing.js ------------->rest api	
+	----------------
+	
+
+		import express from 'express';
+
+		const routing =express.Routing();
+
+
+		const dummy_place =[{
+    			id:'p1',
+    			title:'Empire state building',
+   			 description : 'One of the mosr famous ske scrapers on the world',   
+   			 location : {
+        			lat:40.7484474,
+        			lng: -73.9871516
+     			},
+
+     			address : '20 W 34th st,new York,NY 10001)',
+    			 creator : 'u1'
+    
+		}];
+	
+		
+		routing.get('/:pid',(req,res,next)=>{
+			
+			const placeId=req.params.pid;
+			
+			const place = dummy_place.find(p=>{
+				return p.pid === placeId
+			});
+
+			if(!place){
+				res.status(404).json({message:"place not found "});
+			}
+		
+			res.json({place});
+		})
+
+	
+		export default routing;
+
+
+	
+		app.js ----------------->middleware
+		--------------------------------------	
+			import express from 'express';
+			import routing from 'place-routing.js';	
+		
+			const app=express();
+		
+			app.use('/app-placess',routing);
+		
+			app.listen(5000);
+			
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------			
+			
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+	
+	
+	
